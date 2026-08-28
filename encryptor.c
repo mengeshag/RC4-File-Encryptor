@@ -4,9 +4,6 @@
 
 #define KEY "mysecretkey"
 
-/*
- * RC4 Key-Scheduling Algorithm (KSA)
- */
 void rc4_init(unsigned char *S, const unsigned char *key, int key_length)
 {
     int i, j = 0;
@@ -25,9 +22,6 @@ void rc4_init(unsigned char *S, const unsigned char *key, int key_length)
     }
 }
 
-/*
- * RC4 Pseudo-Random Generation Algorithm (PRGA)
- */
 void rc4_crypt(unsigned char *data, long data_length,
                unsigned char *S)
 {
@@ -63,9 +57,6 @@ int main(void)
     const unsigned char key[] = KEY;
     int key_length = strlen(KEY);
 
-    /*
-     * 1. Open file.txt in binary read/write mode.
-     */
     file = fopen("file.txt", "rb+");
 
     if (file == NULL)
@@ -74,9 +65,7 @@ int main(void)
         return 1;
     }
 
-    /*
-     * Find the size of the file.
-     */
+
     fseek(file, 0, SEEK_END);
     file_size = ftell(file);
     rewind(file);
@@ -88,9 +77,7 @@ int main(void)
         return 1;
     }
 
-    /*
-     * 2. Allocate a memory buffer.
-     */
+  
     buffer = malloc(file_size);
 
     if (buffer == NULL && file_size > 0)
@@ -100,9 +87,6 @@ int main(void)
         return 1;
     }
 
-    /*
-     * Read the entire file into the memory buffer.
-     */
     bytes_read = fread(buffer, 1, file_size, file);
 
     if (bytes_read != (size_t)file_size)
@@ -113,15 +97,11 @@ int main(void)
         return 1;
     }
 
-    /*
-     * 3. Encrypt the buffer using RC4.
-     */
+    
     rc4_init(S, key, key_length);
     rc4_crypt(buffer, file_size, S);
 
-    /*
-     * 4. Write encrypted bytes back to file.txt.
-     */
+  
     rewind(file);
 
     if (file_size > 0)
@@ -139,9 +119,6 @@ int main(void)
 
     fflush(file);
 
-    /*
-     * Clean up.
-     */
     free(buffer);
     fclose(file);
 
